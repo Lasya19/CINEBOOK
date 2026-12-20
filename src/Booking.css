@@ -1,0 +1,298 @@
+.movie-details-page,
+.showtimes-page {
+    padding: 40px 6%;
+    min-height: 70vh;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e83e55;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.movie-details-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 35px;
+    background-color: #fff5f6;
+    border-radius: 15px;
+}
+
+.movie-details-poster {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.movie-details-poster img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.movie-details-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.movie-details-info h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.movie-detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.movie-detail-rating svg {
+    color: #ffc107;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.movie-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: white;
+    padding: 8px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #444;
+}
+
+.movie-meta svg {
+    color: #e83e55;
+}
+
+.movie-status {
+    display: inline-block;
+    background-color: #e8f5e9;
+    color: #198754;
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.movie-details-info h3 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.movie-description {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.movie-details-info .explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 17px;
+    padding: 14px 28px;
+}
+
+.showtimes-header {
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.showtimes-header h1 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.showtimes-header p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+.date-section {
+    padding: 30px 0;
+}
+
+.date-section h3,
+.theatre-list > h3 {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.date-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.date-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    background-color: white;
+    color: #333;
+}
+
+.date-card strong {
+    font-size: 26px;
+}
+
+.date-card span {
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.date-card:hover {
+    border-color: #e83e55;
+}
+
+.active-date {
+    background-color: #e83e55;
+    color: white;
+    border-color: #e83e55;
+}
+
+.theatre-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background-color: white;
+}
+
+.theatre-info {
+    min-width: 250px;
+}
+
+.theatre-info h4 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.theatre-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 7px;
+}
+
+.theatre-info svg {
+    color: #e83e55;
+}
+
+.showtime-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.showtime-btn {
+    background-color: white;
+    border: 1px solid #198754;
+    color: #198754;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.showtime-btn:hover {
+    background-color: #198754;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .movie-details-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .movie-details-poster {
+        width: 220px;
+        max-width: 100%;
+        align-self: center;
+    }
+
+    .movie-details-info {
+        width: 100%;
+    }
+
+    .movie-details-info h1 {
+        font-size: 32px;
+    }
+
+    .movie-detail-rating {
+        font-size: 20px;
+    }
+
+    .movie-meta {
+        gap: 8px;
+    }
+
+    .movie-meta span {
+        font-size: 14px;
+        padding: 7px 10px;
+    }
+
+    .movie-details-info h3 {
+        font-size: 23px;
+    }
+
+    .movie-description {
+        font-size: 16px;
+    }
+
+    .theatre-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .theatre-info {
+        min-width: 0;
+    }
+
+    .showtime-list {
+        gap: 10px;
+    }
+
+    .showtime-btn {
+        padding: 10px 15px;
+    }
+}
