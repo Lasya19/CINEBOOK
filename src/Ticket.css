@@ -180,6 +180,7 @@
     gap: 15px;
     margin-top: 30px;
 }
+
 .ticket-outline-btn {
     border: 1px solid #e83e55;
     color: #e83e55;
@@ -214,19 +215,5 @@
 
     .booking-success h1 {
         font-size: 27px;
-    }
-}
-
-    .ticket-page {
-        padding: 0;
-        background-color: white;
-    }
-
-    .digital-ticket {
-        box-shadow: none;
-        max-width: 100%;
-        break-inside: avoid;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
     }
 }
