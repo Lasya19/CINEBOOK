@@ -21,9 +21,21 @@
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
     font-size: 28px;
     font-weight: bold;
+    color: #e83e55;
+    white-space: nowrap;
+}
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand:hover {
     color: #e83e55;
 }
 
@@ -80,7 +92,7 @@
         rgba(255, 240, 242, 0.85) 55%,
         rgba(255, 240, 242, 0.1) 100%
     ),
-    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=80');
+    url('/cinema-seats.jpg');
     background-size: cover;
     background-position: center;
 }
@@ -430,6 +442,11 @@
     .cine-navbar {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    .brand-logo {
+        width: 50px;
+        height: 50px;
     }
 
     .nav-links {

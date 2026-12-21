@@ -1,219 +1,264 @@
-.ticket-page {
-    padding: 45px 6%;
-    background-color: #ffffff;
-    min-height: 80vh;
+.seat-selection-page {
+    padding: 35px 6%;
+    min-height: 75vh;
 }
 
-.booking-success {
+.seat-page-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.seat-page-header h1 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.seat-page-header p {
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.seat-layout {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 35px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.screen {
     text-align: center;
-    margin-bottom: 30px;
+    margin: 0 auto 35px;
+    max-width: 500px;
 }
 
-.booking-success > svg {
-    font-size: 65px;
-    color: #198754;
-    margin-bottom: 20px;
+.screen-shape {
+    height: 25px;
+    border-top: 6px solid #b7c9dd;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(
+        to bottom,
+        #e5eef7,
+        white
+    );
 }
 
-.booking-success h1 {
+.screen p {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.seat-map-scroll {
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.seat-map {
+    width: max-content;
+    margin: auto;
+}
+
+.seat-category {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.premium-category {
+    margin-top: 25px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.row-label {
+    width: 20px;
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.aisle {
+    margin-left: 20px;
+}
+
+.cinema-seat {
+    width: 40px;
+    height: 38px;
+    border: 1px solid #198754;
+    border-radius: 6px;
+    background-color: white;
     color: #198754;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.premium-seat {
+    border-color: #d97706;
+    color: #d97706;
+}
+
+.cinema-seat:hover:not(:disabled) {
+    background-color: #e6f7ed;
+}
+
+.selected-seat,
+.selected-seat:hover:not(:disabled) {
+    background-color: #198754;
+    color: white;
+    border-color: #198754;
+}
+
+.booked-seat {
+    background-color: #d1d5db;
+    border-color: #d1d5db;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.seat-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+.available-legend {
+    border: 1px solid #198754;
+    background-color: white;
+}
+
+.premium-legend {
+    border: 1px solid #d97706;
+    background-color: white;
+}
+
+.selected-legend {
+    background-color: #198754;
+}
+
+.booked-legend {
+    background-color: #d1d5db;
+}
+
+.booking-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background-color: #fff5f6;
+}
+
+.booking-summary h4 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.booking-summary p {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.booking-summary small {
+    color: #777;
+}
+
+.booking-total {
+    text-align: right;
+}
+
+.booking-total h2 {
+    color: #e83e55;
     font-size: 34px;
     font-weight: bold;
 }
 
-.booking-success p {
-    color: #666;
-}
-
-.digital-ticket {
-    max-width: 600px;
-    margin: auto;
-    background-color: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-.ticket-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 25px;
-    background-color: #fff0f2;
-}
-
-.ticket-header h2 {
-    color: #e83e55;
-    font-size: 26px;
-    font-weight: bold;
-    margin: 0;
-}
-
-.ticket-header span {
-    font-size: 13px;
-    color: #777;
-}
-
-.ticket-movie {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 25px;
-}
-
-.ticket-poster {
-    width: 125px;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.ticket-movie h2 {
-    font-size: 27px;
-    font-weight: bold;
-}
-
-.ticket-movie h5 {
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.ticket-movie p {
-    color: #666;
-    margin-bottom: 7px;
-}
-
-.ticket-divider {
-    border-top: 2px dashed #d1d5db;
-    position: relative;
-    margin: 10px 0;
-}
-
-.ticket-divider::before,
-.ticket-divider::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background-color: #f5f6f8;
-    border-radius: 50%;
-    top: -11px;
-}
-
-.ticket-divider::before {
-    left: -10px;
-}
-
-.ticket-divider::after {
-    right: -10px;
-}
-
-.ticket-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    padding: 25px;
-}
-
-.ticket-details > div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.ticket-details span {
-    font-size: 13px;
-    color: #777;
-}
-
-.ticket-details strong {
-    font-size: 16px;
-    color: #333;
-}
-
-.booking-id {
-    overflow-wrap: anywhere;
-}
-
-.confirmed-status {
-    color: #198754 !important;
-}
-
-.ticket-amount {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 25px;
-}
-
-.ticket-amount span {
-    font-weight: 600;
-}
-
-.ticket-amount h2 {
-    color: #e83e55;
-    font-weight: bold;
-    margin: 0;
-}
-
-.ticket-note {
-    text-align: center;
-    background-color: #f5f6f8;
-    padding: 20px;
-}
-
-.ticket-note p {
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.ticket-note small {
-    color: #777;
-}
-
-.ticket-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.ticket-outline-btn {
-    border: 1px solid #e83e55;
-    color: #e83e55;
-    padding: 12px 20px;
+.confirm-booking-btn {
+    background-color: #e83e55;
+    color: white;
+    border: none;
     border-radius: 7px;
-    font-weight: 500;
+    padding: 14px 25px;
+    font-weight: 600;
 }
 
-.ticket-outline-btn:hover {
-    background-color: #fff0f2;
-    color: #e83e55;
+.confirm-booking-btn:hover:not(:disabled) {
+    background-color: #ce2940;
 }
 
-@media (max-width: 600px) {
-    .ticket-movie {
-        gap: 15px;
-        padding: 20px;
+.confirm-booking-btn:disabled {
+    background-color: #d1d5db;
+    cursor: not-allowed;
+}
+
+.seat-error {
+    width: 100%;
+    color: #dc3545 !important;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .seat-layout {
+        padding: 20px 10px;
     }
 
-    .ticket-poster {
-        width: 90px;
+    .cinema-seat {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
     }
 
-    .ticket-movie h2 {
-        font-size: 22px;
+    .seat-row {
+        gap: 5px;
     }
 
-    .ticket-details {
-        gap: 20px;
-        padding: 20px;
+    .aisle {
+        margin-left: 10px;
     }
 
-    .booking-success h1 {
-        font-size: 27px;
+    .booking-summary {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .booking-total {
+        text-align: left;
+    }
+
+    .confirm-booking-btn {
+        width: 100%;
     }
 }
