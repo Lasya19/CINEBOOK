@@ -1,10 +1,8 @@
-
 import { Link, useParams } from 'react-router-dom'
 import {
     FaCheckCircle,
     FaTimesCircle,
     FaFilm,
-    FaPrint,
     FaTicketAlt
 } from 'react-icons/fa'
 import { getBookingById } from '../utils/bookingStorage'
@@ -70,10 +68,6 @@ function TicketConfirmation() {
                     <h2>
                         <FaFilm /> CineBook
                     </h2>
-
-                    <span>
-                        <FaTicketAlt /> E-TICKET
-                    </span>
                 </div>
 
                 <div className="ticket-movie">
@@ -187,22 +181,10 @@ function TicketConfirmation() {
                             : "This ticket has been cancelled."}
                     </p>
 
-                    <small>
-                        Demo ticket — not valid for theatre entry.
-                    </small>
                 </div>
             </div>
 
             <div className="ticket-actions">
-                {isConfirmed && (
-                    <button
-                        className="print-ticket-btn"
-                        onClick={() => window.print()}
-                    >
-                        <FaPrint /> Print / Save Ticket
-                    </button>
-                )}
-
                 <Link
                     to="/my-bookings"
                     className="ticket-outline-btn"

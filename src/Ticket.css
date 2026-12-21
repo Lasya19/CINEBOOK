@@ -180,16 +180,6 @@
     gap: 15px;
     margin-top: 30px;
 }
-
-.print-ticket-btn {
-    background-color: #e83e55;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 12px 20px;
-    font-weight: 600;
-}
-
 .ticket-outline-btn {
     border: 1px solid #e83e55;
     color: #e83e55;
@@ -226,14 +216,6 @@
         font-size: 27px;
     }
 }
-
-@media print {
-    .cine-navbar,
-    .cine-footer,
-    .ticket-actions,
-    .booking-success {
-        display: none !important;
-    }
 
     .ticket-page {
         padding: 0;
