@@ -256,25 +256,6 @@ function AdminDashboard() {
                                     {cancelledBookings.length}
                                 </strong>
                             </div>
-
-                            <div className="admin-form-actions mt-4 flex-wrap">
-                                {menu
-                                    .filter(
-                                        item =>
-                                            item.name !== "Dashboard"
-                                    )
-                                    .map(item => (
-                                        <button
-                                            key={item.name}
-                                            className="admin-secondary-btn"
-                                            onClick={() =>
-                                                setActivePage(item.name)
-                                            }
-                                        >
-                                            {item.icon} {item.label}
-                                        </button>
-                                    ))}
-                            </div>
                         </div>
                     </>
                 )}
