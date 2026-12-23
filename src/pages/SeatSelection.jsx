@@ -229,7 +229,7 @@ function ScreeningSeats({ screeningId }) {
         setSubmitting(true)
 
         const booking = {
-            id: "CB-" + crypto.randomUUID(),
+            id: "CB-" + Date.now(),
 
             screeningId: screening.id,
 

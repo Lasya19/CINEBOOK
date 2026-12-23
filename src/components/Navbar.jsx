@@ -23,9 +23,13 @@ function Navbar() {
 
         <Link to="/movies">Movies</Link>
 
-        <Link to="/my-bookings">My Bookings</Link>
+        {user?.role !== "admin" && (
+          <Link to="/my-bookings">My Bookings</Link>
+        )}
 
-        {user?.role === "admin" && <Link to="/admin">Admin Dashboard</Link>}
+        {user?.role === "admin" && (
+          <Link to="/admin">Admin Dashboard</Link>
+        )}
       </div>
 
       <div className="nav-buttons">

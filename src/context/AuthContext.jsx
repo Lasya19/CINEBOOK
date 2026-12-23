@@ -10,33 +10,6 @@ function readStorage(key, fallback) {
     }
 }
 
-async function hashPassword(password, salt) {
-    const encoder = new TextEncoder()
-
-    const key = await crypto.subtle.importKey(
-        "raw",
-        encoder.encode(password),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-    )
-
-    const hash = await crypto.subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            salt: encoder.encode(salt),
-            iterations: 600000,
-            hash: "SHA-256"
-        },
-        key,
-        256
-    )
-
-    return Array.from(new Uint8Array(hash))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("")
-}
-
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(() =>
         readStorage("cinebook_current_user", null)
@@ -66,14 +39,11 @@ export function AuthProvider({ children }) {
             }
         }
 
-        const salt = crypto.randomUUID()
-
         const newUser = {
-            id: crypto.randomUUID(),
+            id: Date.now().toString(),
             name: name.trim(),
             email,
-            salt,
-            passwordHash: await hashPassword(password, salt),
+            password,
             role: "user"
         }
 
@@ -94,22 +64,12 @@ export function AuthProvider({ children }) {
         const users = readStorage("cinebook_users", [])
 
         const existingUser = users.find(
-            user => user.email === email.trim().toLowerCase()
+            user =>
+                user.email === email.trim().toLowerCase() &&
+                user.password === password
         )
 
         if (!existingUser) {
-            return {
-                success: false,
-                message: "Invalid email or password."
-            }
-        }
-
-        const passwordHash = await hashPassword(
-            password,
-            existingUser.salt
-        )
-
-        if (passwordHash !== existingUser.passwordHash) {
             return {
                 success: false,
                 message: "Invalid email or password."
